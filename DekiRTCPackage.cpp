@@ -21,7 +21,7 @@ using namespace DekiRtc;
 
 extern "C"
 {
-    DEKI_RTC_API int DekiRTCEnsureRegistered(void)
+    DEKI_RTC_API int DekiRTCEnsureRegistered()
     {
         if (s_RTCRegistered)
         {
@@ -32,11 +32,11 @@ extern "C"
         return ::DekiRTCGetAutoComponentCount();
     }
 
-    DEKI_PLUGIN_API const char* DekiPluginGetName(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetName()
     {
         return "Deki RTC Package";
     }
-    DEKI_PLUGIN_API const char* DekiPluginGetVersion(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetVersion()
     {
 #ifdef DEKI_PACKAGE_VERSION
         return DEKI_PACKAGE_VERSION;
@@ -44,11 +44,11 @@ extern "C"
         return "0.0.0-dev";
 #endif
     }
-    DEKI_PLUGIN_API int DekiPluginInit(void)
+    DEKI_PLUGIN_API int DekiPluginInit()
     {
         return 0;
     }
-    DEKI_PLUGIN_API void DekiPluginShutdown(void)
+    DEKI_PLUGIN_API void DekiPluginShutdown()
     {
         s_RTCRegistered = false;
         // Clear the provider so a hot reload leaves no pointer to a driver
@@ -56,7 +56,7 @@ extern "C"
         // on purpose: as on a device, a driver lives until the process exits.
         DekiRTC::SetCurrent(nullptr);
     }
-    DEKI_PLUGIN_API int DekiPluginGetComponentCount(void)
+    DEKI_PLUGIN_API int DekiPluginGetComponentCount()
     {
         return ::DekiRTCGetAutoComponentCount();
     }
@@ -64,7 +64,7 @@ extern "C"
     {
         return ::DekiRTCGetAutoComponentMeta(index);
     }
-    DEKI_PLUGIN_API void DekiPluginRegisterComponents(void)
+    DEKI_PLUGIN_API void DekiPluginRegisterComponents()
     {
         DekiRTCEnsureRegistered();
     }
